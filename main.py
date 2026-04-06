@@ -57,12 +57,10 @@ def _update_fetch_time():
 
 @app.get("/health")
 async def health():
-    secret = os.getenv("SECRET_KEY", "")
     return {
         "status": "ok",
         "cache_size": await cache.size(),
         "last_fetch": last_fetch_time,
-        "key_hint": f"{secret[:4]}...{secret[-4:]}" if len(secret) > 8 else "NOT_SET",
     }
 
 
